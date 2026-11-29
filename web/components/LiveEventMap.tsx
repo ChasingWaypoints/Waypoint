@@ -83,7 +83,27 @@ export default function LiveEventMap({
         return;
       }
       setEvent(data?.event ?? null);
-      setStages((data?.stages as typeof stages) ?? []);
+      let stageList: StageLine[] = (data?.stages as StageLine[]) ?? [];
+      // Organizer view: the public feed drops stages and route lines/pins the
+      // organizer has hidden from the PUBLIC page. Those switches only govern
+      // what spectators see, so the organizer's own maps load every stage —
+      // with its full line and waypoints — from the authenticated endpoint.
+      if (organizerEventId) {
+        try {
+          const sRes = await authFetch(`/api/events/${organizerEventId}/stages?full=1`);
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            stageList = ((sData.stages ?? []) as (StageLine & { visible?: boolean })[]).map((st) => ({
+              id: st.id,
+              name: st.name,
+              color: st.color,
+              route_line: st.route_line,
+              waypoints: st.waypoints,
+            }));
+          }
+        } catch { /* fall back to the public stage list */ }
+      }
+      setStages(stageList);
       let list: Entrant[] = data?.entrants ?? [];
       // Organizer view: pull SOS + ICE from the credentialed command feed — and
       // use it as the base list when the public feed is empty (private event).
@@ -121,7 +141,7 @@ export default function LiveEventMap({
     } finally {
       setLoading(false);
     }
-  }, [shareToken]);
+  }, [shareToken, organizerEventId]);
 
   useEffect(() => {
     load();
