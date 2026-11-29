@@ -23,9 +23,13 @@ export async function GET(
   const guard = await requireOrganizer(request, id);
   if ("error" in guard) return guard.error;
 
+  // ?full=1 also returns each stage's route_line, so the organizer's own
+  // maps can draw every stage regardless of the public-page settings.
+  const full = request.nextUrl.searchParams.get("full") === "1";
+
   const { data, error } = await guard.supabase!
     .from("event_stages")
-    .select("id, name, position, color, visible, waypoints, created_at")
+    .select(`id, name, position, color, visible, waypoints, created_at${full ? ", route_line" : ""}`)
     .eq("event_id", id)
     .order("position", { ascending: true })
     .order("created_at", { ascending: true });
