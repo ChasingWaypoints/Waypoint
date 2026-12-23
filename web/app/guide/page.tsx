@@ -628,8 +628,8 @@ export default function GuidePage() {
             ["Turn MapShare on", "In your Garmin Explore / inReach account, enable MapShare for your device. This creates your public share page at share.garmin.com/YourName."],
             ["Keep it public (or share the password)", "Waypoint reads that page to get your fixes. If MapShare is off or password-protected, Waypoint can't see you and you'll show 'No fix yet'. Either leave it public, or give your organizer the page password."],
             ["Give your organizer the link", "Paste your MapShare URL into registration (or hand it to your organizer). Any form of the link works."],
-            ["Set the Send Interval to 10 minutes or faster", "This is how often your inReach sends a point over satellite. On an inReach Mini 3 or 3 Plus it's under Settings > Tracking > Send Interval; other models may differ. Waypoint marks you 'Stale' after 15 minutes without a fix, so a longer interval makes you look missing when you're fine. Which intervals you can pick, and what points cost, depend on your Garmin plan."],
-            ["Start tracking", "MapShare only gets points while tracking is on. Start it on the device before you ride, or turn on Auto Start so it begins when you power up."],
+            ["Set the Send Interval to 10 minutes or faster", "This is how often your inReach sends a point over satellite. On the original inReach Mini it's under Setup > Tracking > Send Interval; on the Mini 3 or 3 Plus it's under Settings > Tracking > Send Interval. Other models may differ. Waypoint marks you 'Stale' after 15 minutes without a fix, so a longer interval makes you look missing when you're fine. Which intervals you can pick, and what points cost, depend on your Garmin plan."],
+            ["Start tracking", "MapShare only gets points while tracking is on. Start it on the device before you ride, or turn on Auto Start (Auto Track on the original Mini) so it begins when you power up."],
             ["Confirm a point lands", "Outdoors with a clear view of the sky, check that a new point shows on your MapShare page and your marker shows on the event map, before the start."],
           ]}
         />
