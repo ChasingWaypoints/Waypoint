@@ -621,13 +621,16 @@ export default function GuidePage() {
         <Sub>Garmin inReach</Sub>
         <div id="r-garmin" style={{ scrollMarginTop: 20 }} />
         <P>
-          Garmin works through your <strong style={strong}>MapShare</strong> page. Two things have to be true:
+          Garmin works through your <strong style={strong}>MapShare</strong> page. Set up the page first, then the device.
         </P>
         <Steps
           items={[
             ["Turn MapShare on", "In your Garmin Explore / inReach account, enable MapShare for your device. This creates your public share page at share.garmin.com/YourName."],
             ["Keep it public (or share the password)", "Waypoint reads that page to get your fixes. If MapShare is off or password-protected, Waypoint can't see you and you'll show 'No fix yet'. Either leave it public, or give your organizer the page password."],
             ["Give your organizer the link", "Paste your MapShare URL into registration (or hand it to your organizer). Any form of the link works."],
+            ["Set the Send Interval to 10 minutes or faster", "This is how often your inReach sends a point over satellite. On an inReach Mini 3 or 3 Plus it's under Settings > Tracking > Send Interval; other models may differ. Waypoint marks you 'Stale' after 15 minutes without a fix, so a longer interval makes you look missing when you're fine. Which intervals you can pick, and what points cost, depend on your Garmin plan."],
+            ["Start tracking", "MapShare only gets points while tracking is on. Start it on the device before you ride, or turn on Auto Start so it begins when you power up."],
+            ["Confirm a point lands", "Outdoors with a clear view of the sky, check that a new point shows on your MapShare page and your marker shows on the event map, before the start."],
           ]}
         />
         <Callout
@@ -687,7 +690,7 @@ export default function GuidePage() {
           head={["Symptom", "Most likely cause & fix"]}
           rows={[
             ["Rider shows 'No fix yet'", "The beacon feed can't be reached. For Garmin, MapShare is off or password-protected — make it public or add the password. For SPOT, the feed ID is wrong or the shared page is off."],
-            ["Rider stuck on 'Stale'", "Normal in canyons, timber or bad sky. If it persists for a long stretch, the beacon may be off, out of battery, or the rider has stopped. Worth a radio check late in a stage."],
+            ["Rider stuck on 'Stale'", "Normal in canyons, timber or bad sky. On a Garmin, also check the Send Interval — anything over 15 minutes will show 'Stale' between points. If it persists for a long stretch, the beacon may be off, out of battery, or the rider has stopped. Worth a radio check late in a stage."],
             ["Garmin link 'doesn't work'", "Any MapShare URL shape is accepted, so it's rarely the format — it's almost always the page being private. Open it in a private browser window to confirm it's public."],
             ["Rider paid but isn't on the map", "Entrant-paid riders appear only after payment clears. If they just paid, give it a moment and refresh."],
             ["Can't add an 11th rider", "You're on a free group ride (10-rider cap). Upgrade the event to add more seats."],
